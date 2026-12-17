@@ -1,0 +1,9 @@
+{
+  "name": "mathematics-machine-learning-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive mathematics and machine learning learning studio",
+  "scripts": {
+    "start": "python -m http.server 8000 -d public"
+  }
+}

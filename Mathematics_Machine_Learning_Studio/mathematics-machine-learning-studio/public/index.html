@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive learning studio connecting mathematical foundations, machine learning algorithms, visual experiments and practical applications.">
+  <meta name="theme-color" content="#10283c">
+  <title>Mathematics & Machine Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Mathematics and Machine Learning Studio home">
+      <span class="brand-mark">∑</span>
+      <span><strong>Math<span class="brand-amp">&</span>ML</strong><small>LEARNING STUDIO</small></span>
+    </a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#curriculum">Curriculum</a>
+      <a href="#algorithms">Algorithms</a>
+      <a href="#laboratory">Labs</a>
+      <a href="#practice">Practice</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+    <a class="header-cta" href="#curriculum">Start learning <span>↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> MATHEMATICS · DATA SCIENCE · AI</div>
+        <h1>Understand the mathematics.<br><em>Explore the intelligence.</em></h1>
+        <p class="hero-lead">A guided, interactive learning environment that connects mathematical ideas to the machine learning algorithms built on them.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#curriculum">Explore the curriculum <span>→</span></a>
+          <a class="text-link" href="#laboratory">Try an interactive lab <span>↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <span><b>08</b> mathematical pathways</span>
+          <span><b>20+</b> algorithm concepts</span>
+          <span><b>01</b> connected learning journey</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract mathematical network illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="math-chip chip-a">∇f(x)</div><div class="math-chip chip-b">P(A | B)</div>
+        <div class="math-chip chip-c">XᵀX</div><div class="math-chip chip-d">Σ wᵢxᵢ</div>
+        <div class="core-node"><span>∑</span><small>MATHEMATICS<br>MEETS ML</small></div>
+        <div class="visual-caption">From foundations to intelligent systems</div>
+      </div>
+    </section>
+
+    <section class="intro-strip section-wrap">
+      <div><span class="strip-icon">✳</span><p><strong>Learn the idea</strong><br><small>Definitions, intuition and examples</small></p></div>
+      <div><span class="strip-icon">ƒ</span><p><strong>Understand the math</strong><br><small>Formulas, derivations and symbols</small></p></div>
+      <div><span class="strip-icon">⌘</span><p><strong>Explore the algorithm</strong><br><small>Steps, code and experiments</small></p></div>
+      <div><span class="strip-icon">↗</span><p><strong>Apply your knowledge</strong><br><small>Use cases and practice</small></p></div>
+    </section>
+
+    <section class="section-wrap section-block" id="curriculum">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE LEARNING ROADMAP</div><h2>Build your foundations, <em>step by step.</em></h2></div>
+        <p>Follow the recommended order or open any topic that matches your current learning goal.</p>
+      </div>
+      <div class="curriculum-layout">
+        <aside class="curriculum-aside">
+          <div class="progress-card">
+            <div class="progress-top"><span>Your learning progress</span><strong id="progressPercent">0%</strong></div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+            <small id="progressText">Complete a lesson to begin tracking.</small>
+          </div>
+          <div class="aside-note"><span>✦</span><strong>Suggested path</strong><p>Start with algebra and functions, then move through calculus, linear algebra, probability, statistics and optimization.</p></div>
+          <label class="search-label" for="topicSearch">Find a topic</label>
+          <div class="search-box"><span>⌕</span><input id="topicSearch" type="search" placeholder="Search lessons..."></div>
+        </aside>
+        <div class="module-grid" id="moduleGrid" aria-live="polite"></div>
+      </div>
+      <div class="lesson-panel" id="lessonPanel" hidden>
+        <div class="lesson-panel-head"><div><span class="eyebrow" id="lessonCategory">MATHEMATICAL FOUNDATIONS</span><h3 id="lessonTitle">Lesson title</h3></div><button class="icon-button" id="closeLesson" aria-label="Close lesson">×</button></div>
+        <div class="lesson-tabs" role="tablist" aria-label="Lesson sections">
+          <button class="lesson-tab active" data-tab="learn" role="tab" aria-selected="true">Understand</button>
+          <button class="lesson-tab" data-tab="math" role="tab" aria-selected="false">Mathematics</button>
+          <button class="lesson-tab" data-tab="algorithm" role="tab" aria-selected="false">Method & algorithm</button>
+          <button class="lesson-tab" data-tab="apply" role="tab" aria-selected="false">Applications</button>
+        </div>
+        <div class="lesson-content" id="lessonContent"></div>
+        <div class="lesson-footer"><span id="lessonStatus">Lesson not completed</span><button class="btn btn-primary btn-small" id="completeLesson">Mark lesson complete ✓</button></div>
+      </div>
+    </section>
+
+    <section class="algorithm-section" id="algorithms">
+      <div class="section-wrap section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow">FROM THEORY TO COMPUTATION</div><h2>Explore the <em>algorithm library.</em></h2></div>
+          <p>Discover what each algorithm does, how it learns, which mathematics it uses and when it is useful.</p>
+        </div>
+        <div class="filter-row" id="algorithmFilters">
+          <button class="filter-chip active" data-filter="all">All algorithms</button>
+          <button class="filter-chip" data-filter="supervised">Supervised</button>
+          <button class="filter-chip" data-filter="unsupervised">Unsupervised</button>
+          <button class="filter-chip" data-filter="ensemble">Ensemble</button>
+          <button class="filter-chip" data-filter="deep">Deep learning</button>
+          <button class="filter-chip" data-filter="graph">Graph learning</button>
+          <button class="filter-chip" data-filter="reinforcement">Reinforcement</button>
+        </div>
+        <div class="algorithm-grid" id="algorithmGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="laboratory">
+      <div class="section-heading">
+        <div><div class="eyebrow">INTERACTIVE LEARNING LAB</div><h2>See an algorithm <em>in action.</em></h2></div>
+        <p>Change the learning rate and starting point. Observe how gradient descent moves across a loss function.</p>
+      </div>
+      <div class="lab-shell">
+        <div class="lab-main">
+          <div class="lab-title-row"><div><span class="live-label"><i></i> LIVE EXPERIMENT</span><h3>Gradient descent explorer</h3><p>Minimize the quadratic function <strong>J(θ) = (θ − 2)² + 1</strong>.</p></div><div class="lab-minimum">Global minimum <b>(2, 1)</b></div></div>
+          <div class="chart-wrap"><canvas id="gradientCanvas" width="900" height="390" aria-label="Gradient descent curve and parameter update path"></canvas></div>
+          <div class="lab-controls">
+            <label>Learning rate <output id="rateValue">0.15</output><input id="learningRate" type="range" min="0.01" max="1.05" step="0.01" value="0.15"></label>
+            <label>Starting point <output id="startValue">−4.0</output><input id="startPoint" type="range" min="-4" max="7" step="0.1" value="-4"></label>
+            <div class="lab-buttons"><button class="btn btn-primary" id="runGradient">Run iterations ↗</button><button class="btn btn-outline" id="stepGradient">Single step</button><button class="btn btn-ghost" id="resetGradient">Reset</button></div>
+          </div>
+        </div>
+        <aside class="lab-side">
+          <div class="metric-card"><small>Current parameter θ</small><strong id="thetaMetric">−4.00</strong></div>
+          <div class="metric-card"><small>Current loss J(θ)</small><strong id="lossMetric">37.00</strong></div>
+          <div class="metric-card"><small>Iterations</small><strong id="iterationMetric">0</strong></div>
+          <div class="formula-card"><span>UPDATE RULE</span><div>θ<sub>t+1</sub> = θ<sub>t</sub> − α · J′(θ<sub>t</sub>)</div><p>For this function, J′(θ) = 2(θ − 2).</p></div>
+          <div class="insight-card"><b id="labInsightTitle">What to observe</b><p id="labInsight">A suitable learning rate moves the parameter toward the minimum. A very large rate can overshoot or diverge.</p></div>
+        </aside>
+      </div>
+      <div class="concept-row">
+        <div><b>01 · Initialize</b><p>Choose a starting parameter θ₀.</p></div>
+        <div><b>02 · Calculate</b><p>Evaluate the gradient of the loss.</p></div>
+        <div><b>03 · Update</b><p>Move opposite to the gradient.</p></div>
+        <div><b>04 · Repeat</b><p>Stop when a criterion is met.</p></div>
+      </div>
+    </section>
+
+    <section class="practice-section" id="practice">
+      <div class="section-wrap section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow">CHECK YOUR UNDERSTANDING</div><h2>Practice makes <em>concepts stick.</em></h2></div>
+          <p>Try a short knowledge check. Read the explanation after selecting an answer.</p>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-progress"><span>QUICK KNOWLEDGE CHECK</span><b id="quizCounter">QUESTION 1 OF 5</b></div>
+          <div class="quiz-track"><span id="quizBar"></span></div>
+          <h3 id="quizQuestion">What does a derivative represent?</h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+          <div class="quiz-actions"><span id="quizScore">Score: 0</span><button class="btn btn-primary btn-small" id="nextQuestion" disabled>Next question →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="glossary">
+      <div class="section-heading">
+        <div><div class="eyebrow">A QUICK REFERENCE</div><h2>Mathematical <em>glossary.</em></h2></div>
+        <p>Short, clear definitions for symbols and terms that appear throughout the learning studio.</p>
+      </div>
+      <div class="glossary-search search-box"><span>⌕</span><input id="glossarySearch" type="search" placeholder="Search a term or symbol..."></div>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </section>
+
+    <section class="cta-section">
+      <div class="section-wrap cta-inner"><div><div class="eyebrow">KEEP EXPLORING</div><h2>Mathematics is not a barrier.<br><em>It is the language of learning.</em></h2><p>Build a strong foundation, experiment with ideas and connect theory to intelligent applications.</p></div><a href="#curriculum" class="btn btn-light">Continue learning ↑</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-wrap footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">∑</span><span><strong>Math<span class="brand-amp">&</span>ML</strong><small>LEARNING STUDIO</small></span></a><p>An independent learning resource for mathematics, data science and machine learning.</p><span>Created by Mantasha · <span id="year"></span></span></div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
