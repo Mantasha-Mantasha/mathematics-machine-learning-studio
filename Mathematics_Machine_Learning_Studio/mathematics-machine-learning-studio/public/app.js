@@ -84,3 +84,42 @@ document.getElementById("nextQuestion").addEventListener("click",()=>{if(!answer
 const glossaryGrid=document.getElementById("glossaryGrid");function renderGlossary(query=""){glossaryGrid.innerHTML="";glossary.filter(g=>g.join(" ").toLowerCase().includes(query.toLowerCase())).forEach(g=>{const d=document.createElement("div");d.className="glossary-item";d.innerHTML=`<span class="symbol">${g[1]}</span><strong>${g[0]}</strong><p>${g[2]}</p>`;glossaryGrid.appendChild(d)})}document.getElementById("glossarySearch").addEventListener("input",e=>renderGlossary(e.target.value));renderGlossary();
 document.getElementById("mobileMenu").addEventListener("click",()=>{const nav=document.getElementById("mainNav"),b=document.getElementById("mobileMenu"),open=nav.classList.toggle("open");b.setAttribute("aria-expanded",String(open));b.textContent=open?"×":"☰"});document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("mainNav").classList.remove("open");document.getElementById("mobileMenu").setAttribute("aria-expanded","false");document.getElementById("mobileMenu").textContent="☰"}));
 document.getElementById("year").textContent=new Date().getFullYear();
+
+// Interactive mathematical visualization labs (Plotly)
+(function initVisualizationLabs(){
+  const plot2d=document.getElementById('plot2d');
+  const plot3d=document.getElementById('plot3d');
+  if(!plot2d||!plot3d)return;
+  const palette={paper:'#fbfdfc',grid:'#e5eeeb',text:'#45616b',line:'#0b887e'};
+  const common={paper_bgcolor:palette.paper,plot_bgcolor:palette.paper,font:{family:'DM Sans, sans-serif',color:palette.text,size:11},margin:{l:48,r:18,t:20,b:42},autosize:true};
+  function draw2d(){
+    if(!window.Plotly){plot2d.innerHTML='<div class="plot-fallback">Interactive plots need an internet connection to load the visualization library.</div>';return;}
+    const type=document.getElementById('function2d').value;
+    const a=Number(document.getElementById('parameter2d').value);
+    document.getElementById('parameter2dValue').textContent=a.toFixed(1);
+    const x=Array.from({length:241},(_,i)=>-6+i*.05);
+    const y=x.map(v=>type==='quadratic'?a*v*v:type==='sine'?a*Math.sin(v):type==='cosine'?a*Math.cos(v):type==='linear'?a*v:a*Math.exp(Math.max(-6,Math.min(2,v))));
+    const labels={quadratic:'y = ax²',sine:'y = a sin(x)',cosine:'y = a cos(x)',linear:'y = ax',exponential:'y = a eˣ'};
+    const trace={x,y,type:'scatter',mode:'lines',name:labels[type],line:{color:palette.line,width:3},hovertemplate:'x = %{x:.2f}<br>y = %{y:.3f}<extra></extra>'};
+    const layout={...common,xaxis:{title:'x',gridcolor:palette.grid,zerolinecolor:'#9eb8b3'},yaxis:{title:'y',gridcolor:palette.grid,zerolinecolor:'#9eb8b3'},showlegend:false};
+    Plotly.react(plot2d,[trace],layout,{responsive:true,displaylogo:false,modeBarButtonsToRemove:['select2d','lasso2d']});
+  }
+  function draw3d(){
+    if(!window.Plotly){plot3d.innerHTML='<div class="plot-fallback">Interactive 3D plots need an internet connection to load the visualization library.</div>';return;}
+    const type=document.getElementById('surface3d').value;
+    const a=Number(document.getElementById('scale3d').value);
+    document.getElementById('scale3dValue').textContent=a.toFixed(1);
+    const axis=Array.from({length:41},(_,i)=>-3+i*.15);
+    const z=axis.map(x=>axis.map(y=>a*(type==='bowl'?x*x+y*y:type==='saddle'?x*x-y*y:type==='waves'?Math.sin(x)*Math.cos(y):Math.exp(-(x*x+y*y)/2))));
+    const names={bowl:'Paraboloid: z = x² + y²',saddle:'Saddle: z = x² − y²',waves:'Wave surface: z = sin(x) cos(y)',hill:'Gaussian hill'};
+    const trace={x:axis,y:axis,z,type:'surface',colorscale:[[0,'#d9eee7'],[.45,'#55b5a4'],[1,'#123f59']],showscale:true,hovertemplate:'x = %{x:.2f}<br>y = %{y:.2f}<br>z = %{z:.3f}<extra></extra>'};
+    const layout={...common,margin:{l:5,r:5,t:12,b:5},title:{text:names[type],font:{size:12,color:palette.text}},scene:{xaxis:{title:'x',backgroundcolor:palette.paper,gridcolor:palette.grid},yaxis:{title:'y',backgroundcolor:palette.paper,gridcolor:palette.grid},zaxis:{title:'z',backgroundcolor:palette.paper,gridcolor:palette.grid},camera:{eye:{x:1.55,y:1.55,z:1.15}}}};
+    Plotly.react(plot3d,[trace],layout,{responsive:true,displaylogo:false});
+  }
+  document.getElementById('function2d').addEventListener('change',draw2d);
+  document.getElementById('parameter2d').addEventListener('input',draw2d);
+  document.getElementById('surface3d').addEventListener('change',draw3d);
+  document.getElementById('scale3d').addEventListener('input',draw3d);
+  if(window.Plotly){draw2d();draw3d();}else{window.addEventListener('load',()=>{if(window.Plotly){draw2d();draw3d();}});}
+  window.addEventListener('resize',()=>{if(window.Plotly){Plotly.Plots.resize(plot2d);Plotly.Plots.resize(plot3d);}});
+})();

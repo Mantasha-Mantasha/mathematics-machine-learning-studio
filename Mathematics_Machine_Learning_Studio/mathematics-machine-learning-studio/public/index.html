@@ -23,6 +23,8 @@
       <a href="#curriculum">Curriculum</a>
       <a href="#algorithms">Algorithms</a>
       <a href="#laboratory">Labs</a>
+      <a href="#visual-labs">2D & 3D</a>
+      <a href="#projects">Projects</a>
       <a href="#practice">Practice</a>
       <a href="#glossary">Glossary</a>
     </nav>
@@ -142,6 +144,78 @@
       </div>
     </section>
 
+    <section class="visual-labs-section" id="visual-labs">
+      <div class="section-wrap section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow">EXPLORE MATHEMATICS VISUALLY</div><h2>Interactive <em>2D & 3D labs.</em></h2></div>
+          <p>Change functions and parameters, then zoom, pan and rotate the plots to investigate mathematical behaviour.</p>
+        </div>
+        <div class="visual-lab-grid">
+          <article class="visual-card">
+            <div class="visual-card-head"><div><span class="live-label"><i></i> 2D FUNCTION EXPLORER</span><h3>Curves on the coordinate plane</h3><p>Compare common functions and observe how a parameter changes the graph.</p></div><span class="dimension-tag">2D</span></div>
+            <div class="visual-controls">
+              <label>Function<select id="function2d"><option value="quadratic">Quadratic · y = ax²</option><option value="sine">Sine · y = a sin(x)</option><option value="cosine">Cosine · y = a cos(x)</option><option value="linear">Linear · y = ax</option><option value="exponential">Exponential · y = a eˣ</option></select></label>
+              <label>Parameter a <output id="parameter2dValue">1.0</output><input id="parameter2d" type="range" min="0.2" max="2.5" step="0.1" value="1"></label>
+            </div>
+            <div id="plot2d" class="plot-area" role="img" aria-label="Interactive two-dimensional mathematical function plot"><div class="plot-fallback">The interactive plot loads when the page has an internet connection.</div></div>
+            <p class="visual-caption-text">Try changing the function and parameter. Use the plot controls to zoom, pan and reset the axes.</p>
+          </article>
+          <article class="visual-card">
+            <div class="visual-card-head"><div><span class="live-label"><i></i> 3D SURFACE EXPLORER</span><h3>Functions in three dimensions</h3><p>Explore how z changes over an x-y plane. Drag to rotate the surface.</p></div><span class="dimension-tag">3D</span></div>
+            <div class="visual-controls">
+              <label>Surface<select id="surface3d"><option value="bowl">Paraboloid · z = x² + y²</option><option value="saddle">Saddle · z = x² − y²</option><option value="waves">Waves · z = sin(x) cos(y)</option><option value="hill">Gaussian hill</option></select></label>
+              <label>Scale <output id="scale3dValue">1.0</output><input id="scale3d" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+            </div>
+            <div id="plot3d" class="plot-area" role="img" aria-label="Interactive three-dimensional mathematical surface plot"><div class="plot-fallback">The interactive 3D surface loads when the page has an internet connection.</div></div>
+            <p class="visual-caption-text">Rotate with a drag, zoom with the scroll gesture, and double-click to reset the view.</p>
+          </article>
+        </div>
+        <div class="visual-note"><strong>Why these visualizations matter</strong><span>2D plots help interpret functions, regression lines and decision boundaries. 3D surfaces help build intuition for multivariable calculus, loss landscapes and optimization.</span></div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+      <div class="section-wrap section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow">MATHEMATICS APPLIED TO A REAL BUSINESS PROBLEM</div><h2>Featured project: <em>FMCG Inventory Intelligence.</em></h2></div>
+          <p>A practical machine-learning project that connects demand forecasting with inventory and replenishment decisions.</p>
+        </div>
+        <div class="project-feature">
+          <div class="project-copy">
+            <span class="project-kicker">DEMAND FORECASTING · INVENTORY OPTIMIZATION</span>
+            <h3>From retail demand data to smarter stock decisions.</h3>
+            <p>FMCG businesses must keep fast-moving products available without tying up too much capital in excess stock. This project explores how historical retail demand can support better forecasting, inventory planning and replenishment decisions.</p>
+            <div class="project-tags"><span>Machine Learning</span><span>XGBoost</span><span>Demand Forecasting</span><span>Inventory Analytics</span><span>SHAP Explainability</span><span>Streamlit</span><span>FastAPI</span></div>
+            <div class="project-actions">
+              <a class="btn btn-primary" href="https://github.com/BS-prime/Retail-Demand-Forecasting-and-Inventory-Optimization-System" target="_blank" rel="noopener noreferrer">Explore GitHub repository ↗</a>
+              <span class="dashboard-pending" id="dashboardStatus">Live dashboard link not yet connected</span>
+            </div>
+          </div>
+          <div class="project-visual" aria-label="Illustration of demand forecasting and inventory decisions">
+            <div class="project-visual-top"><span>INVENTORY INTELLIGENCE</span><span class="status-dot">● PROJECT</span></div>
+            <div class="inventory-bars"><i style="height:36%"></i><i style="height:53%"></i><i style="height:45%"></i><i style="height:72%"></i><i style="height:61%"></i><i style="height:88%"></i><i style="height:76%"></i><i style="height:96%"></i><i style="height:81%"></i><i style="height:100%"></i><i style="height:90%"></i><i style="height:68%"></i></div>
+            <div class="project-visual-legend"><span><i></i> Demand pattern (illustrative)</span><b>Forecast → Replenish → Review</b></div>
+            <div class="project-mini-grid"><div><small>BUSINESS GOAL</small><strong>Product availability</strong></div><div><small>DECISION SUPPORT</small><strong>Replenishment planning</strong></div></div>
+          </div>
+        </div>
+        <div class="project-metrics" aria-label="Recorded XGBoost model evaluation metrics">
+          <div><small>BEST RECORDED MODEL</small><strong>XGBoost</strong></div>
+          <div><small>R² SCORE</small><strong>0.9671</strong></div>
+          <div><small>MAE</small><strong>5.5242</strong></div>
+          <div><small>MSE</small><strong>63.9249</strong></div>
+        </div>
+        <p class="metrics-disclaimer">Metrics shown are the values reported in the linked repository README; they describe that project's recorded evaluation, not a guarantee of future performance.</p>
+        <div class="project-process">
+          <div><b>01 · Business problem</b><p>Understand stockouts, excess inventory and changing customer demand.</p></div>
+          <div><b>02 · Data & preparation</b><p>Explore operational sales data, clean records and construct useful features.</p></div>
+          <div><b>03 · Forecasting model</b><p>Train and evaluate a demand-forecasting model, including an XGBoost approach.</p></div>
+          <div><b>04 · Inventory decision</b><p>Translate predicted demand into replenishment guidance and business KPIs.</p></div>
+        </div>
+        <div class="project-explanation"><div><span class="eyebrow">WHAT THE PROJECT DEMONSTRATES</span><h3>Machine learning should lead to an action.</h3></div><p>The repository documents a 76,000-record retail demand dataset, time-aware model validation, SHAP explainability, a FastAPI inference service and a Streamlit decision dashboard. Forecasts feed inventory calculations including daily demand, Economic Order Quantity (EOQ), reorder point and safety stock. This creates a decision chain: business problem → operational data → ML task → algorithm → prediction → inventory decision → action → dashboard/MVP → KPI → business value. The dashboard supports single-scenario and batch CSV workflows with configurable logistics assumptions and CSV export.</p></div>
+        <div class="project-dashboard-note"><strong>Dashboard access:</strong> The repository includes a Streamlit dashboard. Its documented local launch command is <code>streamlit run src/ui/main.py</code>. A public live-dashboard URL has not been supplied yet, so this website does not pretend that a live link is available.</div>
+      </div>
+    </section>
+
     <section class="practice-section" id="practice">
       <div class="section-wrap section-block">
         <div class="section-heading">
@@ -176,6 +250,7 @@
   <footer class="site-footer">
     <div class="section-wrap footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">∑</span><span><strong>Math<span class="brand-amp">&</span>ML</strong><small>LEARNING STUDIO</small></span></a><p>An independent learning resource for mathematics, data science and machine learning.</p><span>Created by Mantasha · <span id="year"></span></span></div>
   </footer>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>
