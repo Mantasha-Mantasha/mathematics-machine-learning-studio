@@ -21,7 +21,7 @@ An independent, responsive learning website connecting mathematical foundations 
 
 The website links to the project repository:
 
-https://github.com/BS-prime/Retail-Demand-Forecasting-and-Inventory-Optimization-System
+https://github.com/Mantasha-Mantasha/Retail-Inventory-Analytics-and-Demand-Forecasting
 
 The repository describes a retail demand forecasting and inventory optimization system. It documents a 76,000-record dataset, an XGBoost model with recorded evaluation metrics of R² = 0.9671, MAE = 5.5242 and MSE = 63.9249, time-aware validation, SHAP explainability, a FastAPI inference service and a Streamlit dashboard. Predicted demand is translated into inventory measures such as daily demand, Economic Order Quantity (EOQ), reorder point and safety stock. The dashboard supports single-scenario and batch CSV workflows, configurable logistics assumptions and CSV export.
 
